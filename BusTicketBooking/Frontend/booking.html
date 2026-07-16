@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seat Selection - BusTicket</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="logo">🚌 Bus<span>Ticket</span></a>
+            <nav>
+                <ul class="nav-menu" id="nav-menu">
+                    <!-- Loaded dynamically via script.js -->
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container" style="padding-top: 40px; padding-bottom: 60px;">
+        <h2 class="section-title">Select Seats</h2>
+        
+        <div class="booking-layout">
+            <!-- Seat Selection Card (Left) -->
+            <div class="card seat-selection-card">
+                <h3>Bus Cabin Layout</h3>
+                <p class="text-muted" style="margin-top: 4px; font-size: 14px;">Select one or more seats to book.</p>
+                
+                <div class="bus-container">
+                    <!-- Front Cabin -->
+                    <div class="bus-cabin-front">
+                        <div class="driver-wheel" title="Driver seat"></div>
+                    </div>
+                    
+                    <!-- Seats Grid -->
+                    <div class="seats-grid" id="seats-grid">
+                        <!-- Loaded dynamically via script.js -->
+                    </div>
+                </div>
+
+                <!-- Seat Legend -->
+                <div class="seat-legend">
+                    <div class="legend-item">
+                        <div class="legend-color available"></div>
+                        <span>Available</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color selected"></div>
+                        <span>Selected</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color occupied"></div>
+                        <span>Occupied</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Booking Summary Card (Right) -->
+            <div class="card" style="align-self: start;">
+                <h3 style="border-bottom: 1px solid var(--border-color); padding-bottom: 16px; margin-bottom: 20px;">Booking Summary</h3>
+                
+                <div class="summary-item">
+                    <span class="text-muted">Bus Operator</span>
+                    <span id="summary-bus-name" style="font-weight: 600;">-</span>
+                </div>
+                <div class="summary-item">
+                    <span class="text-muted">Bus Type</span>
+                    <span id="summary-bus-type" style="font-weight: 600;">-</span>
+                </div>
+                <div class="summary-item">
+                    <span class="text-muted">Route</span>
+                    <span id="summary-route" style="font-weight: 600;">-</span>
+                </div>
+                <div class="summary-item">
+                    <span class="text-muted">Journey Date</span>
+                    <span id="summary-date" style="font-weight: 600;">-</span>
+                </div>
+                <div class="summary-item">
+                    <span class="text-muted">Schedule</span>
+                    <span id="summary-time" style="font-weight: 600;">-</span>
+                </div>
+                <div class="summary-item">
+                    <span class="text-muted">Price</span>
+                    <span id="summary-price" style="font-weight: 600;">-</span>
+                </div>
+
+                <div style="border-top: 1px dashed var(--border-color); margin: 16px 0; padding-top: 16px;">
+                    <div class="summary-item">
+                        <span class="text-muted">Selected Seats</span>
+                        <span id="summary-seats" style="font-weight: bold; color: var(--primary);">-</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="text-muted">Total Seats</span>
+                        <span id="summary-seats-count" style="font-weight: 600;">0</span>
+                    </div>
+                </div>
+
+                <div class="summary-item total">
+                    <span>Total Fare</span>
+                    <span id="summary-total-fare" style="color: var(--accent);">₹0</span>
+                </div>
+
+                <button id="confirm-booking-btn" class="btn btn-primary" style="width: 100%; margin-top: 24px;">Confirm & Proceed to Pay</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 <span>BusTicket</span> Booking Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initBookingPage();
+        });
+    </script>
+</body>
+</html>

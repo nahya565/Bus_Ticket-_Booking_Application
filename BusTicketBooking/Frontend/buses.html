@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Buses - BusTicket</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="logo">🚌 Bus<span>Ticket</span></a>
+            <nav>
+                <ul class="nav-menu" id="nav-menu">
+                    <!-- Loaded dynamically via script.js -->
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Search Summary Bar -->
+    <div class="search-summary-bar">
+        <div class="container summary-container">
+            <div class="summary-info">
+                <span class="summary-route"><span id="route-source">Source</span> ➔ <span id="route-dest">Destination</span></span>
+                <span class="summary-date" id="route-date">Date</span>
+            </div>
+            <a href="index.html" class="btn btn-secondary btn-sm">Modify Search</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="buses-layout">
+            <!-- Sidebar Filters -->
+            <aside class="card" style="padding: 24px;">
+                <div class="filters-title">
+                    <span>Filters</span>
+                    <button onclick="window.location.reload()" style="background: none; border: none; color: var(--primary); font-weight: bold; cursor: pointer; font-size: 13px;">Clear All</button>
+                </div>
+                
+                <!-- Price Range Filter -->
+                <div class="filter-section">
+                    <span class="filter-label">Max Price</span>
+                    <input type="range" id="price-range" min="100" max="5000" step="50" style="width: 100%; accent-color: var(--primary);">
+                    <div style="display: flex; justify-content: space-between; font-size: 12px; margin-top: 8px; color: var(--text-muted);">
+                        <span>Min</span>
+                        <span id="price-val" style="font-weight: bold; color: var(--text-primary);">₹0</span>
+                    </div>
+                </div>
+
+                <!-- Bus Type Checkboxes -->
+                <div class="filter-section">
+                    <span class="filter-label">Bus Type</span>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="bus_type" value="AC Sleeper" class="filter-check"> AC Sleeper
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="bus_type" value="Non-AC Sleeper" class="filter-check"> Non-AC Sleeper
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="bus_type" value="AC Seater" class="filter-check"> AC Seater
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="bus_type" value="Non-AC Seater" class="filter-check"> Non-AC Seater
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="bus_type" value="Luxury" class="filter-check"> Luxury
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Departure Time Filter -->
+                <div class="filter-section">
+                    <span class="filter-label">Departure Time</span>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="departure_time" value="morning" class="filter-check"> Morning (6 AM - 12 PM)
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="departure_time" value="afternoon" class="filter-check"> Afternoon (12 PM - 6 PM)
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="departure_time" value="night" class="filter-check"> Night (6 PM - 6 AM)
+                        </label>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Buses List Area -->
+            <section class="bus-list" id="bus-list-container">
+                <!-- Loaded dynamically via script.js -->
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 <span>BusTicket</span> Booking Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initBusesPage();
+        });
+    </script>
+</body>
+</html>

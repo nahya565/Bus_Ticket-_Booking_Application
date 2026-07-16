@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Gateway - BusTicket</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="logo">🚌 Bus<span>Ticket</span></a>
+            <nav>
+                <ul class="nav-menu" id="nav-menu">
+                    <!-- Loaded dynamically via script.js -->
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container" style="padding-top: 60px; padding-bottom: 80px;">
+        <div class="card payment-card">
+            <h2 style="text-align: center; font-weight: 800; margin-bottom: 8px;">Payment Gateway</h2>
+            <p class="text-muted" style="text-align: center; margin-bottom: 24px;">Please choose a payment method to complete booking</p>
+            
+            <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 20px; margin-bottom: 24px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <span class="text-muted">Booking For:</span>
+                    <span id="pay-route" style="font-weight: 600;">-</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <span class="text-muted">Seats Reserved:</span>
+                    <span id="pay-seats" style="font-weight: 600; color: var(--primary);">-</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-top: 1px dashed var(--border-color); padding-top: 12px; margin-top: 12px;">
+                    <span style="font-weight: bold;">Amount Payable:</span>
+                    <span id="pay-amount" style="font-weight: 800; color: var(--accent); font-size: 20px;">₹0</span>
+                </div>
+            </div>
+
+            <h3 style="font-size: 16px; margin-bottom: 12px; font-weight: 700;">Select Payment Method</h3>
+            <div class="payment-methods-grid">
+                <div class="payment-method-btn" data-method="UPI">
+                    <div style="font-size: 24px; margin-bottom: 4px;">📱</div>
+                    UPI
+                </div>
+                <div class="payment-method-btn" data-method="Credit Card">
+                    <div style="font-size: 24px; margin-bottom: 4px;">💳</div>
+                    Credit Card
+                </div>
+                <div class="payment-method-btn" data-method="Debit Card">
+                    <div style="font-size: 24px; margin-bottom: 4px;">💳</div>
+                    Debit Card
+                </div>
+                <div class="payment-method-btn" data-method="Net Banking">
+                    <div style="font-size: 24px; margin-bottom: 4px;">🏦</div>
+                    Net Banking
+                </div>
+                <div class="payment-method-btn" data-method="Wallet">
+                    <div style="font-size: 24px; margin-bottom: 4px;">💼</div>
+                    Wallet
+                </div>
+            </div>
+
+            <button id="pay-now-btn" class="btn btn-success" style="width: 100%; margin-top: 16px; padding: 14px 24px;">Confirm & Pay Now</button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 <span>BusTicket</span> Booking Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initPaymentPage();
+        });
+    </script>
+</body>
+</html>

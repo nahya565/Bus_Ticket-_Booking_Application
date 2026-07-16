@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - BusTicket</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="logo">🚌 Bus<span>Ticket</span></a>
+            <nav>
+                <ul class="nav-menu" id="nav-menu">
+                    <!-- Loaded dynamically via script.js -->
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container admin-layout" style="padding-bottom: 80px;">
+        <h2 style="font-size: 32px; font-weight: 800; margin-bottom: 8px;">Admin Console</h2>
+        <p class="text-muted" style="margin-bottom: 30px;">Manage passengers, buses, travel routes, ticketing bookings, and payments.</p>
+
+        <!-- Admin Control Tabs -->
+        <div class="admin-tabs">
+            <button class="admin-tab-btn active" data-tab="passengers">Passengers</button>
+            <button class="admin-tab-btn" data-tab="buses">Buses</button>
+            <button class="admin-tab-btn" data-tab="routes">Routes</button>
+            <button class="admin-tab-btn" data-tab="bookings">Bookings</button>
+            <button class="admin-tab-btn" data-tab="payments">Payments</button>
+        </div>
+
+        <!-- Table Card -->
+        <div class="card" style="padding: 24px;">
+            <div class="admin-header-actions">
+                <h3 id="admin-tab-title" style="font-weight: 700;">Passengers</h3>
+                <button id="admin-add-btn" class="btn btn-primary btn-sm" onclick="openAdminAddModal()">+ Add New</button>
+            </div>
+
+            <!-- Responsive Table -->
+            <div class="table-responsive">
+                <table class="admin-table">
+                    <thead id="admin-table-header">
+                        <!-- Loaded dynamically via script.js -->
+                    </thead>
+                    <tbody id="admin-table-body">
+                        <!-- Loaded dynamically via script.js -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Admin Form Edit/Add Modal Dialog -->
+    <div id="admin-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeAdminModal()">&times;</button>
+            <h2 class="modal-title" id="admin-modal-title">Form Title</h2>
+            
+            <form id="admin-modal-form" onsubmit="submitAdminForm(event)" class="auth-form">
+                <!-- Record ID Holder -->
+                <input type="hidden" id="admin-record-id">
+                
+                <!-- Form Inputs Container -->
+                <div id="admin-form-fields" class="auth-form" style="gap: 16px;">
+                    <!-- Loaded dynamically via script.js -->
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeAdminModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 <span>BusTicket</span> Booking Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initAdminDashboard();
+        });
+    </script>
+</body>
+</html>

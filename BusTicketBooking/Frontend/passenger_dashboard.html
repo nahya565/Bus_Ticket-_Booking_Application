@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passenger Dashboard - BusTicket</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="logo">🚌 Bus<span>Ticket</span></a>
+            <nav>
+                <ul class="nav-menu" id="nav-menu">
+                    <!-- Loaded dynamically via script.js -->
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container" style="padding-top: 40px; padding-bottom: 80px;">
+        <h2 style="font-size: 32px; font-weight: 800; margin-bottom: 8px;">Hello, <span id="passenger-name" style="color: var(--primary);">Passenger</span>!</h2>
+        <p class="text-muted" style="margin-bottom: 40px;">Welcome back to your travel dashboard. Manage your trips and bookings below.</p>
+
+        <!-- Stats Grid (Bonus Feature: Journey History Dashboard!) -->
+        <div class="dashboard-grid">
+            <div class="card stat-card bookings">
+                <span class="text-muted" style="font-size: 14px; font-weight: 600; text-transform: uppercase;">Total Bookings</span>
+                <div class="stat-val" id="stat-total">0</div>
+            </div>
+            <div class="card stat-card upcoming">
+                <span class="text-muted" style="font-size: 14px; font-weight: 600; text-transform: uppercase;">Upcoming Trips</span>
+                <div class="stat-val" id="stat-upcoming" style="color: var(--secondary);">0</div>
+            </div>
+            <div class="card stat-card completed">
+                <span class="text-muted" style="font-size: 14px; font-weight: 600; text-transform: uppercase;">Completed Trips</span>
+                <div class="stat-val" id="stat-completed" style="color: var(--accent);">0</div>
+            </div>
+            <div class="card stat-card cancelled">
+                <span class="text-muted" style="font-size: 14px; font-weight: 600; text-transform: uppercase;">Cancelled Tickets</span>
+                <div class="stat-val" id="stat-cancelled" style="color: var(--danger);">0</div>
+            </div>
+        </div>
+
+        <!-- Upcoming Trips Table Section -->
+        <div class="card" style="padding: 24px;">
+            <h3 style="margin-bottom: 20px; font-weight: 700; border-bottom: 1px solid var(--border-color); padding-bottom: 12px;">My Upcoming Trips</h3>
+            
+            <div class="table-responsive">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Journey Date</th>
+                            <th>Route</th>
+                            <th>Bus Name / Seat</th>
+                            <th>Booking Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="upcoming-trips-list">
+                        <!-- Loaded dynamically via script.js -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 <span>BusTicket</span> Booking Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initPassengerDashboard();
+        });
+    </script>
+</body>
+</html>
