@@ -142,3 +142,19 @@ The backend exposes a collection of 20 CRUD REST APIs:
 3. **Ticket Download (PDF)**: Printable ticket format generating stylized boarding pass details, transaction identifiers, and simulated barcode graphics via standard browser print commands.
 4. **Booking Cancellation & Refund Status**: Clicking "Cancel Ticket" changes booking status to "Cancelled" and payment status to "Failed" (marking refund success) using direct database transaction sync.
 5. **Journey History Dashboard**: Graphical metrics widget summarizing passenger statistics for Total Bookings, Upcoming Trips, Completed Trips, and Cancelled Bookings.
+
+---
+
+## 📷 Screenshots
+
+### 🏠 Home Page
+![Home Page](BusTicketBooking/Frontend/screenshots/homepage.png)
+
+### 🚌 Available Buses with Filters
+![Available Buses](BusTicketBooking/Frontend/screenshots/buses.png)
+
+### 💺 Interactive Seat Selection
+![Seat Selection](BusTicketBooking/Frontend/screenshots/booking.png)
+
+### 💳 Payment Checkout Processing
+![Payment Processing](BusTicketBooking/Frontend/screenshots/payment.png)
